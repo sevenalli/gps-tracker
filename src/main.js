@@ -1,12 +1,12 @@
 import './style.css'
-import { connect, on }                              from './mqtt.js'
+import { connect, on, BROKER_URL }                  from './mqtt.js'
 import { initMap, updateVehicle }                   from './map.js'
 import { initUI, onGps, onStatus, updateConnectionBadge } from './ui.js'
 
 initMap()
 initUI()
 
-document.getElementById('broker-label').textContent = '192.168.100.144'
+document.getElementById('broker-label').textContent = new URL(BROKER_URL).hostname
 
 on('gps', data => {
   updateVehicle(data)

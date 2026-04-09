@@ -1,6 +1,6 @@
 import mqtt from 'mqtt'
 
-export const BROKER_URL = 'ws://192.168.100.144:9001'
+export const BROKER_URL = 'ws://192.168.100.44:9001'
 export const TRAIL_MAX  = 50
 
 // ── Tiny event emitter ──────────────────────────────────────────────────────
@@ -26,8 +26,8 @@ export function connect() {
   client.on('connect', () => {
     _state = 'connected'
     _emit('connectionChange', _state)
-    client.subscribe('Depa/+/gps')
-    client.subscribe('Depa/+/status')
+    client.subscribe('Depa/+/gps',    err => { if (err) console.error('[mqtt] subscribe gps failed', err) })
+    client.subscribe('Depa/+/status', err => { if (err) console.error('[mqtt] subscribe status failed', err) })
   })
 
   client.on('reconnect', () => {
@@ -41,6 +41,11 @@ export function connect() {
   })
 
   client.on('offline', () => {
+    _state = 'disconnected'
+    _emit('connectionChange', _state)
+  })
+
+  client.on('close', () => {
     _state = 'disconnected'
     _emit('connectionChange', _state)
   })

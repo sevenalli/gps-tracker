@@ -38,6 +38,7 @@ function _makeIcon() {
 
 // ── Update vehicle position ──────────────────────────────────────────────────
 export function updateVehicle(data) {
+  if (!data?.equip || data.lat == null || data.lng == null) return
   const { equip, lat, lng, speed, alt } = data
 
   if (!_vehicles.has(equip)) {
@@ -90,9 +91,4 @@ export function panTo(equip) {
 export function setTrailVisible(visible) {
   _trailVisible = visible
   _vehicles.forEach(v => v.polyline.setStyle({ opacity: visible ? 0.5 : 0 }))
-}
-
-// ── List known vehicles ──────────────────────────────────────────────────────
-export function getVehicleIds() {
-  return [..._vehicles.keys()]
 }
