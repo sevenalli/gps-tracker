@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPS Tracker</title>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-dot"></span>
+      <span id="brand-title">GPS TRACKER</span>
+    </div>
+    <div id="vehicle-section">
+      <label for="vehicle-select">Vehicle</label>
+      <select id="vehicle-select"></select>
+    </div>
+    <div id="status-section">
+      <span id="fix-badge" class="badge">GPS FIX</span>
+      <span id="mqtt-badge" class="badge">MQTT</span>
+      <span id="broker-label">192.168.100.144</span>
+      <span id="last-update"></span>
+    </div>
+  </header>
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+  <!-- BOTTOM STRIP -->
+  <footer id="strip">
+    <div class="strip-item">
+      <span class="strip-label">Speed</span>
+      <span class="strip-value" id="s-speed">—</span>
+      <span class="strip-unit">km/h</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-label">Altitude</span>
+      <span class="strip-value" id="s-alt">—</span>
+      <span class="strip-unit">m</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-label">Satellites</span>
+      <span class="strip-value" id="s-sats">—</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-label">HDOP</span>
+      <span class="strip-value" id="s-hdop">—</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-label">RSSI</span>
+      <span class="strip-value" id="s-rssi">—</span>
+      <span class="strip-unit">dBm</span>
+    </div>
+    <div class="strip-item">
+      <span class="strip-label">GPRS</span>
+      <span class="strip-value" id="s-gprs">—</span>
+    </div>
+    <div class="strip-item strip-wide">
+      <span class="strip-label">Device</span>
+      <span class="strip-value" id="s-device">—</span>
+    </div>
+    <div class="strip-item strip-trail">
+      <span class="strip-label">Trail</span>
+      <label class="toggle">
+        <input type="checkbox" id="trail-toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
