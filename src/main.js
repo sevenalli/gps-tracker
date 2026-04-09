@@ -1,4 +1,5 @@
 import './style.css'
+import { initUI, onGps, onStatus, updateConnectionBadge } from './ui.js'
 import { connect, on } from './mqtt.js'
 import { initMap, updateVehicle } from './map.js'
 
