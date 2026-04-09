@@ -10,7 +10,7 @@
   <!-- TOP BAR -->
   <header id="topbar">
     <div id="brand">
-      <span id="brand-dot"></span>
+      <span id="brand-dot" aria-hidden="true"></span>
       <span id="brand-title">GPS TRACKER</span>
     </div>
     <div id="vehicle-section">
@@ -18,9 +18,9 @@
       <select id="vehicle-select"></select>
     </div>
     <div id="status-section">
-      <span id="fix-badge" class="badge">GPS FIX</span>
-      <span id="mqtt-badge" class="badge">MQTT</span>
-      <span id="broker-label">192.168.100.144</span>
+      <span id="fix-badge" class="badge" role="status" aria-live="polite">GPS FIX</span>
+      <span id="mqtt-badge" class="badge" role="status" aria-live="polite">MQTT</span>
+      <span id="broker-label">—</span>
       <span id="last-update"></span>
     </div>
   </header>
@@ -64,8 +64,8 @@
     <div class="strip-item strip-trail">
       <span class="strip-label">Trail</span>
       <label class="toggle">
-        <input type="checkbox" id="trail-toggle" checked />
-        <span class="slider"></span>
+        <input type="checkbox" id="trail-toggle" checked aria-label="Show trail" />
+        <span class="slider" aria-hidden="true"></span>
       </label>
     </div>
   </footer>
