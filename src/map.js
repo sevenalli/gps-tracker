@@ -13,10 +13,26 @@ const _vehicles = new Map()
 export function initMap() {
   _map = L.map('map', { center: [20, 0], zoom: 3, zoomControl: true })
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://openstreetmap.org">OpenStreetMap</a>',
     maxZoom: 19
-  }).addTo(_map)
+  })
+
+  const satellite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: 'Tiles © Esri — Source: Esri, DigitalGlobe, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, and the GIS User Community',
+      maxZoom: 19
+    }
+  )
+
+  osm.addTo(_map)
+
+  L.control.layers(
+    { 'Street': osm, 'Satellite': satellite },
+    {},
+    { position: 'topright', collapsed: false }
+  ).addTo(_map)
 }
 
 // ── Vehicle marker icon ──────────────────────────────────────────────────────
