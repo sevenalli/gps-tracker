@@ -1,6 +1,6 @@
 import mqtt from 'mqtt'
 
-export const BROKER_URL = 'ws://192.168.100.44:9001'
+export const BROKER_URL = 'ws://192.168.100.44:9001/mqtt'
 export const TRAIL_MAX  = 50
 
 // ── Tiny event emitter ──────────────────────────────────────────────────────
@@ -26,8 +26,9 @@ export function connect() {
   client.on('connect', () => {
     _state = 'connected'
     _emit('connectionChange', _state)
-    client.subscribe('Depa/+/gps',    err => { if (err) console.error('[mqtt] subscribe gps failed', err) })
-    client.subscribe('Depa/+/status', err => { if (err) console.error('[mqtt] subscribe status failed', err) })
+    client.subscribe('Depa/+/GPS',      err => { if (err) console.error('[mqtt] subscribe GPS failed', err) })
+    client.subscribe('Depa/+/STATUS',   err => { if (err) console.error('[mqtt] subscribe STATUS failed', err) })
+    client.subscribe('Depa/+/CAN_DATA', err => { if (err) console.error('[mqtt] subscribe CAN_DATA failed', err) })
   })
 
   client.on('reconnect', () => {
@@ -54,8 +55,14 @@ export function connect() {
     let data
     try { data = JSON.parse(payload.toString()) } catch { return }
 
-    const type = topic.split('/')[2]   // 'gps' | 'status'
-    if (type === 'gps')    _emit('gps', data)
-    else if (type === 'status') _emit('status', data)
+    const parts = topic.split('/')
+    const equip = parts[1]
+    const type  = parts[2].toLowerCase()
+
+    data = { ...data, equip, speed: data.spd ?? data.speed }
+
+    if (type === 'gps')          _emit('gps', data)
+    else if (type === 'status')  _emit('status', data)
+    else if (type === 'can_data') _emit('can', { ...data, equip })
   })
 }
