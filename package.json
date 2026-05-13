@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "leaflet": "^1.9.4",
+    "maplibre-gl": "^5.23.0",
     "mqtt": "^5.10.1"
   },
   "devDependencies": {
